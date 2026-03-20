@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Trivia: Física y Química | Juego Educativo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0a1f2e 0%, #0c2a3b 100%);
+            font-family: 'Poppins', 'Segoe UI', 'Roboto', system-ui, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Contenedor principal */
+        .game-container {
+            max-width: 850px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border-radius: 56px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            padding: 20px 24px 32px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        /* LOGO SUPERIOR con imagen */
+        .logo-area {
+            text-align: center;
+            margin-bottom: 24px;
+            position: relative;
+        }
+        .logo-img {
+            max-width: 280px;
+            width: 90%;
+            border-radius: 30px;
+            filter: drop-shadow(0 8px 12px rgba(0,0,0,0.3));
+            transition: transform 0.2s ease;
+            background: rgba(255,255,255,0.95);
+            padding: 8px 20px;
+            border-radius: 60px;
+        }
+        .logo-img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Controles de música */
+        .music-controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 50px;
+            padding: 8px 15px;
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+            border: 1px solid #ffd966;
+        }
+        .music-btn {
+            background: #ffb347;
+            border: none;
+            border-radius: 40px;
+            padding: 8px 16px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+            color: #1e2a2f;
+        }
+        .music-btn:hover {
+            background: #ff9500;
+            transform: scale(1.05);
+        }
+
+        /* Panel de configuración */
+        .config-panel {
+            background: rgba(10, 25, 35, 0.7);
+            border-radius: 48px;
+            padding: 18px 20px;
+            margin-bottom: 28px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 18px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,215,150,0.3);
+        }
+        .config-group {
+            flex: 1;
+            min-width: 130px;
+        }
+        .config-group label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            color: #ffe6b3;
+            margin-bottom: 8px;
+        }
+        .custom-select, .custom-input {
+            width: 100%;
+            background: #1e2f3a;
+            border: 1px solid #ffd966;
+            border-radius: 60px;
+            padding: 10px 16px;
+            color: white;
+            font-weight: 500;
+            font-size: 1rem;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s;
+            outline: none;
+        }
+        .custom-select option {
+            background: #1e2f3a;
+        }
+        .custom-select:hover, .custom-input:hover {
+            border-color: #ffb347;
+            background: #2a3f4c;
+        }
+        .custom-input:focus, .custom-select:focus {
+            border-color: #ffaa33;
+            box-shadow: 0 0 0 2px rgba(255,170,51,0.5);
+        }
+        
+        /* Botones de acción */
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+            margin-bottom: 16px;
+        }
+        .btn-start, .btn-home {
+            flex: 1;
+            background: linear-gradient(135deg, #f5af19, #f12711);
+            border: none;
+            padding: 14px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: white;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+            letter-spacing: 1px;
+            box-shadow: 0 6px 0 #8b2c0d;
+            transform: translateY(-2px);
+        }
+        .btn-home {
+            background: linear-gradient(135deg, #4a6b6f, #2c4a4f);
+            box-shadow: 0 6px 0 #1a3a3f;
+        }
+        .btn-start:active, .btn-home:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #8b2c0d;
+        }
+        .btn-home:active {
+            box-shadow: 0 2px 0 #1a3a3f;
+        }
+
+        /* Tarjeta de pregunta */
+        .quiz-card {
+            background: rgba(0, 0, 0, 0.55);
+            border-radius: 48px;
+            padding: 20px 20px 28px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,215,0,0.4);
+            transition: 0.2s;
+        }
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed #ffd966;
+        }
+        .badge {
+            background: #ffb347;
+            color: #1e2a2f;
+            padding: 5px 15px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+        .question-text {
+            font-size: 1.55rem;
+            font-weight: 600;
+            line-height: 1.3;
+            margin: 20px 0 24px;
+            color: #f9f3e2;
+            text-shadow: 0 1px 1px black;
+        }
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+        .option-btn {
+            background: #1f3846;
+            border: 2px solid #3e6b7c;
+            border-radius: 100px;
+            padding: 12px 18px;
+            font-size: 1rem;
+            font-weight: 500;
+            text-align: left;
+            color: #f0f0f0;
+            cursor: pointer;
+            transition: 0.1s linear;
+            font-family: inherit;
+        }
+        .option-btn:hover:not(:disabled) {
+            background: #2c5168;
+            border-color: #ffcd7e;
+            transform: scale(0.99);
+        }
+        .next-btn {
+            background: #3c6e71;
+            width: 100%;
+            padding: 12px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 60px;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+        .next-btn:hover {
+            background: #4d8b8f;
+        }
+        .score-area {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            background: #00000066;
+            border-radius: 40px;
+            padding: 8px;
+            color: #ffecb3;
+        }
+        .restart-info {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 0.8rem;
+            color: #c0cfd6;
+        }
+        button:disabled {
+            opacity: 0.7;
+            cursor: default;
+        }
+        @media (max-width: 550px) {
+            .game-container {
+                padding: 16px;
+            }
+            .question-text {
+                font-size: 1.25rem;
+            }
+            .config-group {
+                min-width: 100%;
+            }
+            .music-controls {
+                top: 10px;
+                right: 10px;
+                padding: 5px 10px;
+            }
+            .music-btn {
+                padding: 5px 12px;
+                font-size: 0.8rem;
+            }
+        }
+        footer {
+            font-size: 0.7rem;
+            text-align: center;
+            margin-top: 20px;
+            opacity: 0.7;
+            color: #b9cddb;
+        }
+    </style>
+</head>
+<body>
+<div class="game-container">
+    <!-- Controles de música flotantes -->
+    <div class="music-controls">
+        <button id="muteBtn" class="music-btn">🔊 Silenciar</button>
+        <button id="nextSongBtn" class="music-btn">🎵 Siguiente</button>
+    </div>
+
+    <!-- LOGO con imagen proporcionada -->
+    <div class="logo-area">
+        <img class="logo-img" src="https://lh6.googleusercontent.com/proxy/aKGm0S1toyG_jO4NHOLY8C92igQwnjNNjg4h3qD2O0zr8oZkqUbThXwkMTeRAX08DPJnPdRwCEKl-DnApFIiDCMeJbQunQH2SVMTyD7HjJR5Eoh2URjarLG3X6-FdRb3" alt="Trivia Logo">
+    </div>
+
+    <!-- Panel de configuración -->
+    <div class="config-panel">
+        <div class="config-group">
+            <label>📚 MATERIA</label>
+            <select id="subjectSelect" class="custom-select">
+                <option value="fisica">⚡ FÍSICA</option>
+                <option value="quimica">🧪 QUÍMICA</option>
+            </select>
+        </div>
+        <div class="config-group">
+            <label>🎚️ NIVEL (10 niveles)</label>
+            <select id="difficultySelect" class="custom-select">
+                <option value="nivel1">🌱 Nivel 1 - Principiante</option>
+                <option value="nivel2">🌿 Nivel 2 - Básico</option>
+                <option value="nivel3">📘 Nivel 3 - Elemental</option>
+                <option value="nivel4">📙 Nivel 4 - Intermedio bajo</option>
+                <option value="nivel5">⚙️ Nivel 5 - Intermedio</option>
+                <option value="nivel6">🔧 Nivel 6 - Intermedio alto</option>
+                <option value="nivel7">🔥 Nivel 7 - Avanzado</option>
+                <option value="nivel8">💪 Nivel 8 - Experto</option>
+                <option value="nivel9">🌟 Nivel 9 - Maestro</option>
+                <option value="nivel10">💀 Nivel 10 - Imposible</option>
+            </select>
+        </div>
+        <div class="config-group">
+            <label>🎂 EDAD (años)</label>
+            <input type="number" id="ageInput" class="custom-input" min="6" max="99" value="14" step="1">
+        </div>
+    </div>
+    
+    <div class="button-group">
+        <button id="startGameBtn" class="btn-start">🎮 COMENZAR TRIVIA 🧠</button>
+        <button id="homeBtn" class="btn-home">🏠 IR AL INICIO</button>
+    </div>
+
+    <!-- Área de juego dinámica -->
+    <div id="quizArea" style="display: none;">
+        <div class="quiz-card">
+            <div class="question-header">
+                <span class="badge" id="categoryBadge">FÍSICA</span>
+                <span class="badge" id="difficultyBadge">NIVEL 1</span>
+            </div>
+            <div class="question-text" id="questionText">
+                Cargando pregunta...
+            </div>
+            <div id="optionsContainer" class="options-list"></div>
+            <button id="nextQuestionBtn" class="next-btn" style="display: none;">➡ SIGUIENTE PREGUNTA</button>
+            <div id="scoreDisplay" class="score-area">✅ Puntaje: 0 / 0</div>
+            <div class="restart-info">💡 Puedes cambiar configuración y pulsar "COMENZAR" para reiniciar.</div>
+        </div>
+    </div>
+    <footer>🎓 10 niveles de dificultad | Preguntas adaptadas por edad + materia | Música ambiental</footer>
+</div>
+
+<script>
+    // ==================== MÚSICA CON CONTROLES ====================
+    // Lista de canciones (usando audios gratuitos de la biblioteca de ejemplo - URLs públicas)
+    const playlist = [
+        "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+        "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+        "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
+        "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"
+    ];
+    let currentSongIndex = 0;
+    let audio = new Audio(playlist[currentSongIndex]);
+    audio.loop = false;
+    let isMuted = false;
+    
+    function playSong(index) {
+        audio.pause();
+        audio = new Audio(playlist[index % playlist.length]);
+        audio.loop = false;
+        if (!isMuted) {
+            audio.play().catch(e => console.log("Autoplay bloqueado, interactúa con la página para reproducir música"));
+        }
+        audio.addEventListener('ended', function() {
+            if (!isMuted) {
+                currentSongIndex = (currentSongIndex + 1) % playlist.length;
+                playSong(currentSongIndex);
+            }
+        });
+    }
+    
+    function toggleMute() {
+        isMuted = !isMuted;
+        if (isMuted) {
+            audio.pause();
+            document.getElementById("muteBtn").innerHTML = "🔇 Activar sonido";
+        } else {
+            audio.play().catch(e => console.log("Error al reproducir"));
+            document.getElementById("muteBtn").innerHTML = "🔊 Silenciar";
+        }
+    }
+    
+    function nextSong() {
+        currentSongIndex = (currentSongIndex + 1) % playlist.length;
+        playSong(currentSongIndex);
+    }
+    
+    // Iniciar música después de la primera interacción del usuario (por políticas de autoplay)
+    document.body.addEventListener('click', function initMusic() {
+        if (audio.paused && !isMuted) {
+            audio.play().catch(() => {});
+        }
+        document.body.removeEventListener('click', initMusic);
+    }, { once: true });
+    
+    // ==================== BASE DE DATOS CON 10 NIVELES ====================
+    // Mapeo de niveles a dificultad interna
+    const nivelMap = {
+        "nivel1": { dificultad: "facil", edadMinBase: 6, nombre: "🌱 Nivel 1" },
+        "nivel2": { dificultad: "facil", edadMinBase: 7, nombre: "🌿 Nivel 2" },
+        "nivel3": { dificultad: "facil", edadMinBase: 8, nombre: "📘 Nivel 3" },
+        "nivel4": { dificultad: "medio", edadMinBase: 10, nombre: "📙 Nivel 4" },
+        "nivel5": { dificultad: "medio", edadMinBase: 11, nombre: "⚙️ Nivel 5" },
+        "nivel6": { dificultad: "normal", edadMinBase: 12, nombre: "🔧 Nivel 6" },
+        "nivel7": { dificultad: "normal", edadMinBase: 13, nombre: "🔥 Nivel 7" },
+        "nivel8": { dificultad: "dificil", edadMinBase: 14, nombre: "💪 Nivel 8" },
+        "nivel9": { dificultad: "dificil", edadMinBase: 15, nombre: "🌟 Nivel 9" },
+        "nivel10": { dificultad: "imposible", edadMinBase: 16, nombre: "💀 Nivel 10" }
+    };
+    
+    const preguntasDB = [
+        // FÍSICA (para todos los niveles)
+        { materia: "fisica", texto: "¿Qué fuerza atrae objetos hacia la Tierra?", opciones: ["Magnetismo", "Gravedad", "Electricidad", "Fricción"], correcta: 1, dificultad: "facil", edadMin: 6, edadMax: 99 },
+        { materia: "fisica", texto: "¿Qué unidad se usa para medir la velocidad?", opciones: ["Metro (m)", "Kilogramo (kg)", "Metro por segundo (m/s)", "Newton (N)"], correcta: 2, dificultad: "facil", edadMin: 6, edadMax: 99 },
+        { materia: "fisica", texto: "¿Qué ocurre cuando calientas un gas en un globo?", opciones: ["Se contrae", "Explota sin más", "Se expande", "Cambia de color"], correcta: 2, dificultad: "facil", edadMin: 6, edadMax: 99 },
+        { materia: "fisica", texto: "Según la ley de Ohm, la corriente es igual a:", opciones: ["Voltaje × Resistencia", "Voltaje / Resistencia", "Resistencia / Voltaje", "Potencia × Voltaje"], correcta: 1, dificultad: "medio", edadMin: 10, edadMax: 99 },
+        { materia: "fisica", texto: "La inercia es la tendencia de un objeto a:", opciones: ["Cambiar su velocidad siempre", "Resistir cambios en su movimiento", "Acelerar constantemente", "Caer más rápido"], correcta: 1, dificultad: "medio", edadMin: 10, edadMax: 99 },
+        { materia: "fisica", texto: "¿Qué tipo de energía posee un objeto en movimiento?", opciones: ["Potencial", "Cinética", "Térmica", "Química"], correcta: 1, dificultad: "medio", edadMin: 8, edadMax: 99 },
+        { materia: "fisica", texto: "¿Cuál es la fórmula de la segunda ley de Newton?", opciones: ["F = m × a", "E = m × c²", "P = m × g", "W = F × d"], correcta: 0, dificultad: "normal", edadMin: 12, edadMax: 99 },
+        { materia: "fisica", texto: "Un objeto de 2 kg tiene energía cinética de 16 J. ¿Velocidad?", opciones: ["2 m/s", "4 m/s", "8 m/s", "16 m/s"], correcta: 1, dificultad: "normal", edadMin: 13, edadMax: 99 },
+        { materia: "fisica", texto: "El principio de Pascal se aplica en:", opciones: ["Prensa hidráulica", "Termómetro", "Barómetro", "Dinamo"], correcta: 0, dificultad: "normal", edadMin: 12, edadMax: 99 },
+        { materia: "fisica", texto: "En relatividad especial, el factor de Lorentz γ depende de:", opciones: ["Velocidad de la luz al cuadrado", "v²/c²", "Masa en reposo", "Energía total"], correcta: 1, dificultad: "dificil", edadMin: 14, edadMax: 99 },
+        { materia: "fisica", texto: "La energía de un fotón es directamente proporcional a:", opciones: ["Longitud de onda", "Frecuencia", "Amplitud", "Velocidad de la luz"], correcta: 1, dificultad: "dificil", edadMin: 15, edadMax: 99 },
+        { materia: "fisica", texto: "¿Qué ley afirma que la entropía del universo siempre aumenta?", opciones: ["Primera ley termodinámica", "Segunda ley termodinámica", "Tercera ley", "Ley de Coulomb"], correcta: 1, dificultad: "dificil", edadMin: 14, edadMax: 99 },
+        { materia: "fisica", texto: "Ecuación de Schrödinger: ψ representa:", opciones: ["Densidad de probabilidad", "Función de onda", "Energía potencial", "Operador Hamiltoniano"], correcta: 1, dificultad: "imposible", edadMin: 16, edadMax: 99 },
+        { materia: "fisica", texto: "Partícula responsable de interacción nuclear fuerte:", opciones: ["Fotón", "Gluón", "Bosón W", "Gravitón"], correcta: 1, dificultad: "imposible", edadMin: 17, edadMax: 99 },
+        
+        // QUÍMICA
+        { materia: "quimica", texto: "Símbolo químico del Oxígeno:", opciones: ["Ox", "O", "Om", "Og"], correcta: 1, dificultad: "facil", edadMin: 6, edadMax: 99 },
+        { materia: "quimica", texto: "¿Qué partícula tiene carga negativa?", opciones: ["Protón", "Neutrón", "Electrón", "Núcleo"], correcta: 2, dificultad: "facil", edadMin: 6, edadMax: 99 },
+        { materia: "quimica", texto: "El agua está formada por:", opciones: ["Hidrógeno y Oxígeno", "Hidrógeno y Carbono", "Oxígeno y Nitrógeno", "Cloro y Sodio"], correcta: 0, dificultad: "facil", edadMin: 6, edadMax: 99 },
+        { materia: "quimica", texto: "¿Cuál es un metal alcalino?", opciones: ["Hierro", "Sodio", "Aluminio", "Cobre"], correcta: 1, dificultad: "medio", edadMin: 10, edadMax: 99 },
+        { materia: "quimica", texto: "El número atómico representa:", opciones: ["Masa atómica", "Número de protones", "Número de neutrones", "Electrones de valencia"], correcta: 1, dificultad: "medio", edadMin: 10, edadMax: 99 },
+        { materia: "quimica", texto: "¿pH del agua pura?", opciones: ["0", "7", "14", "5"], correcta: 1, dificultad: "medio", edadMin: 9, edadMax: 99 },
+        { materia: "quimica", texto: "¿Qué enlace forma el NaCl?", opciones: ["Covalente", "Iónico", "Metálico", "Puente H"], correcta: 1, dificultad: "normal", edadMin: 12, edadMax: 99 },
+        { materia: "quimica", texto: "Ley de conservación de masa fue propuesta por:", opciones: ["Dalton", "Lavoisier", "Proust", "Mendeleiev"], correcta: 1, dificultad: "normal", edadMin: 12, edadMax: 99 },
+        { materia: "quimica", texto: "Fórmula del ácido sulfúrico:", opciones: ["H2SO4", "H2SO3", "HNO3", "HCl"], correcta: 0, dificultad: "normal", edadMin: 13, edadMax: 99 },
+        { materia: "quimica", texto: "Configuración electrónica del Hierro (Z=26):", opciones: ["[Ar] 4s² 3d⁶", "[Ar] 4s² 3d⁵", "[Ar] 4s¹ 3d⁷", "[Kr] 5s² 4d⁶"], correcta: 0, dificultad: "dificil", edadMin: 14, edadMax: 99 },
+        { materia: "quimica", texto: "Hibridación sp³ produce geometría:", opciones: ["Lineal", "Trigonal plana", "Tetraédrica", "Bipiramidal"], correcta: 2, dificultad: "dificil", edadMin: 15, edadMax: 99 },
+        { materia: "quimica", texto: "Gas noble con mayor peso atómico:", opciones: ["Neón", "Argón", "Kriptón", "Radón"], correcta: 3, dificultad: "dificil", edadMin: 14, edadMax: 99 },
+        { materia: "quimica", texto: "Regla de los 18 electrones aplica a:", opciones: ["Compuestos organometálicos", "Ácidos carboxílicos", "Aromáticos", "Alquenos"], correcta: 0, dificultad: "imposible", edadMin: 16, edadMax: 99 },
+        { materia: "quimica", texto: "Número de coordinación FCC:", opciones: ["8", "6", "12", "4"], correcta: 2, dificultad: "imposible", edadMin: 16, edadMax: 99 }
+    ];
+    
+    let currentQuestionsList = [];
+    let currentIndex = 0;
+    let score = 0;
+    let quizActive = false;
+    let waitingForNext = false;
+    let currentQuestionObj = null;
+    
+    const startBtn = document.getElementById("startGameBtn");
+    const homeBtn = document.getElementById("homeBtn");
+    const quizAreaDiv = document.getElementById("quizArea");
+    const subjectSelect = document.getElementById("subjectSelect");
+    const difficultySelect = document.getElementById("difficultySelect");
+    const ageInput = document.getElementById("ageInput");
+    const questionTextSpan = document.getElementById("questionText");
+    const optionsContainer = document.getElementById("optionsContainer");
+    const nextBtn = document.getElementById("nextQuestionBtn");
+    const scoreDisplaySpan = document.getElementById("scoreDisplay");
+    const categoryBadge = document.getElementById("categoryBadge");
+    const difficultyBadge = document.getElementById("difficultyBadge");
+    
+    function filtrarPreguntas() {
+        const materia = subjectSelect.value;
+        const nivelKey = difficultySelect.value;
+        const nivelInfo = nivelMap[nivelKey];
+        let edad = parseInt(ageInput.value, 10);
+        if (isNaN(edad)) edad = 14;
+        edad = Math.min(99, Math.max(6, edad));
+        
+        // Filtro por materia, dificultad y edad mínima base del nivel (con rango)
+        let edadMinRequerida = nivelInfo.edadMinBase;
+        let filtradas = preguntasDB.filter(p => 
+            p.materia === materia && 
+            p.dificultad === nivelInfo.dificultad &&
+            edad >= edadMinRequerida && edad <= p.edadMax
+        );
+        
+        if (filtradas.length === 0) {
+            filtradas = preguntasDB.filter(p => p.materia === materia && p.dificultad === nivelInfo.dificultad);
+        }
+        if (filtradas.length === 0) filtradas = preguntasDB.filter(p => p.materia === materia);
+        
+        for (let i = filtradas.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [filtradas[i], filtradas[j]] = [filtradas[j], filtradas[i]];
+        }
+        return filtradas.slice(0, 10);
+    }
+    
+    function renderCurrentQuestion() {
+        if (!quizActive || currentIndex >= currentQuestionsList.length) {
+            if (quizActive && currentIndex >= currentQuestionsList.length) {
+                questionTextSpan.innerText = "🎉 ¡TRIVIA COMPLETADA! 🎉";
+                optionsContainer.innerHTML = `<div style="text-align:center; padding:20px;">Excelente, completaste los 10 niveles de preguntas.<br>Puntaje final: ${score}/${currentQuestionsList.length}</div>`;
+                nextBtn.style.display = "none";
+                scoreDisplaySpan.innerText = `🏆 Puntaje final: ${score} / ${currentQuestionsList.length}`;
+                waitingForNext = false;
+                quizActive = false;
+            }
+            return;
+        }
+        waitingForNext = false;
+        currentQuestionObj = currentQuestionsList[currentIndex];
+        questionTextSpan.innerText = currentQuestionObj.texto;
+        let materiaLabel = currentQuestionObj.materia === "fisica" ? "⚡ FÍSICA" : "🧪 QUÍMICA";
+        categoryBadge.innerText = materiaLabel;
+        const nivelKey = difficultySelect.value;
+        difficultyBadge.innerText = nivelMap[nivelKey].nombre;
+        
+        optionsContainer.innerHTML = "";
+        currentQuestionObj.opciones.forEach((opt, idx) => {
+            const btn = document.createElement("button");
+            btn.className = "option-btn";
+            btn.innerText = `${String.fromCharCode(65+idx)}. ${opt}`;
+            btn.addEventListener("click", () => handleAnswer(idx));
+            optionsContainer.appendChild(btn);
+        });
+        nextBtn.style.display = "none";
+        scoreDisplaySpan.innerText = `✅ Puntaje: ${score} / ${currentQuestionsList.length}`;
+    }
+    
+    function handleAnswer(selectedIdx) {
+        if (!quizActive || waitingForNext) return;
+        const isCorrect = (selectedIdx === currentQuestionObj.correcta);
+        if (isCorrect) score++;
+        
+        const allOptionsBtns = document.querySelectorAll(".option-btn");
+        allOptionsBtns.forEach((btn, idx) => {
+            btn.disabled = true;
+            if (idx === currentQuestionObj.correcta) {
+                btn.style.background = "#2c7a47";
+                btn.style.borderColor = "#a3e4a3";
+            } else if (idx === selectedIdx && !isCorrect) {
+                btn.style.background = "#a13e3e";
+                btn.style.borderColor = "#ffb3b3";
+            }
+        });
+        
+        const feedbackMsg = isCorrect ? "✔️ ¡Correcto! +1" : `❌ Incorrecto. Era: ${currentQuestionObj.opciones[currentQuestionObj.correcta]}`;
+        const tempDiv = document.createElement("div");
+        tempDiv.style.cssText = "position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#000000cc; padding:8px 18px; border-radius:40px; color:white; font-weight:bold; z-index:999; backdrop-filter:blur(4px);";
+        tempDiv.innerText = feedbackMsg;
+        document.body.appendChild(tempDiv);
+        setTimeout(() => tempDiv.remove(), 1500);
+        
+        scoreDisplaySpan.innerText = `✅ Puntaje: ${score} / ${currentQuestionsList.length}`;
+        waitingForNext = true;
+        nextBtn.style.display = "block";
+    }
+    
+    function goToNextQuestion() {
+        if (!quizActive || !waitingForNext) return;
+        currentIndex++;
+        if (currentIndex < currentQuestionsList.length) renderCurrentQuestion();
+        else renderCurrentQuestion(); // finaliza
+    }
+    
+    function iniciarJuego() {
+        let edadVal = parseInt(ageInput.value, 10);
+        if (isNaN(edadVal) || edadVal < 6) edadVal = 6;
+        ageInput.value = edadVal;
+        const nuevas = filtrarPreguntas();
+        if (nuevas.length === 0) { alert("Sin preguntas para esta combinación. Cambia nivel o edad."); return; }
+        currentQuestionsList = nuevas;
+        currentIndex = 0;
+        score = 0;
+        quizActive = true;
+        waitingForNext = false;
+        quizAreaDiv.style.display = "block";
+        renderCurrentQuestion();
+    }
+    
+    function irAlInicio() {
+        quizActive = false;
+        quizAreaDiv.style.display = "none";
+        currentQuestionsList = [];
+        currentIndex = 0;
+        score = 0;
+        waitingForNext = false;
+    }
+    
+    startBtn.addEventListener("click", iniciarJuego);
+    homeBtn.addEventListener("click", irAlInicio);
+    nextBtn.addEventListener("click", goToNextQuestion);
+    
+    document.getElementById("muteBtn").addEventListener("click", toggleMute);
+    document.getElementById("nextSongBtn").addEventListener("click", nextSong);
+    
+    quizAreaDiv.style.display = "none";
+</script>
+</body>
+</html>

@@ -1,0 +1,348 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    background: linear-gradient(145deg, #0a1f2e 0%, #0c2a3b 100%);
+    font-family: 'Poppins', 'Segoe UI', 'Roboto', system-ui, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Contenedor principal */
+.game-container {
+    max-width: 850px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    border-radius: 56px;
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    padding: 20px 24px 32px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* LOGO SUPERIOR con imagen */
+.logo-area {
+    text-align: center;
+    margin-bottom: 24px;
+    position: relative;
+}
+.logo-img {
+    max-width: 280px;
+    width: 90%;
+    border-radius: 30px;
+    filter: drop-shadow(0 8px 12px rgba(0,0,0,0.3));
+    transition: transform 0.2s ease;
+    background: rgba(255,255,255,0.95);
+    padding: 8px 20px;
+    border-radius: 60px;
+}
+.logo-img:hover {
+    transform: scale(1.02);
+}
+
+/* Controles de música flotantes */
+.music-controls {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(8px);
+    border-radius: 50px;
+    padding: 8px 15px;
+    display: flex;
+    gap: 10px;
+    z-index: 1000;
+    border: 1px solid #ffd966;
+}
+.music-btn {
+    background: #ffb347;
+    border: none;
+    border-radius: 40px;
+    padding: 8px 16px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: inherit;
+    color: #1e2a2f;
+}
+.music-btn:hover {
+    background: #ff9500;
+    transform: scale(1.05);
+}
+
+/* Panel de configuración */
+.config-panel {
+    background: rgba(10, 25, 35, 0.7);
+    border-radius: 48px;
+    padding: 18px 20px;
+    margin-bottom: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 18px;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,215,150,0.3);
+}
+.config-group {
+    flex: 1;
+    min-width: 130px;
+}
+.config-group label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+    color: #ffe6b3;
+    margin-bottom: 8px;
+}
+.custom-select, .custom-input {
+    width: 100%;
+    background: #1e2f3a;
+    border: 1px solid #ffd966;
+    border-radius: 60px;
+    padding: 10px 16px;
+    color: white;
+    font-weight: 500;
+    font-size: 1rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s;
+    outline: none;
+}
+.custom-select option {
+    background: #1e2f3a;
+}
+.custom-select:hover, .custom-input:hover {
+    border-color: #ffb347;
+    background: #2a3f4c;
+}
+.custom-input:focus, .custom-select:focus {
+    border-color: #ffaa33;
+    box-shadow: 0 0 0 2px rgba(255,170,51,0.5);
+}
+
+/* Botones de acción */
+.button-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+    margin-bottom: 16px;
+}
+.btn-start, .btn-home {
+    flex: 1;
+    background: linear-gradient(135deg, #f5af19, #f12711);
+    border: none;
+    padding: 14px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: white;
+    border-radius: 60px;
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: inherit;
+    letter-spacing: 1px;
+    box-shadow: 0 6px 0 #8b2c0d;
+    transform: translateY(-2px);
+}
+.btn-home {
+    background: linear-gradient(135deg, #4a6b6f, #2c4a4f);
+    box-shadow: 0 6px 0 #1a3a3f;
+}
+.btn-start:active, .btn-home:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #8b2c0d;
+}
+.btn-home:active {
+    box-shadow: 0 2px 0 #1a3a3f;
+}
+
+/* Tarjeta de pregunta */
+.quiz-card {
+    background: rgba(0, 0, 0, 0.55);
+    border-radius: 48px;
+    padding: 20px 20px 28px;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,215,0,0.4);
+    transition: 0.2s;
+}
+.question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed #ffd966;
+}
+.badge {
+    background: #ffb347;
+    color: #1e2a2f;
+    padding: 5px 15px;
+    border-radius: 40px;
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+.question-text {
+    font-size: 1.55rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 20px 0 24px;
+    color: #f9f3e2;
+    text-shadow: 0 1px 1px black;
+}
+.options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+.option-btn {
+    background: #1f3846;
+    border: 2px solid #3e6b7c;
+    border-radius: 100px;
+    padding: 12px 18px;
+    font-size: 1rem;
+    font-weight: 500;
+    text-align: left;
+    color: #f0f0f0;
+    cursor: pointer;
+    transition: 0.1s linear;
+    font-family: inherit;
+}
+.option-btn:hover:not(:disabled) {
+    background: #2c5168;
+    border-color: #ffcd7e;
+    transform: scale(0.99);
+}
+.next-btn {
+    background: #3c6e71;
+    width: 100%;
+    padding: 12px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 60px;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: inherit;
+}
+.next-btn:hover {
+    background: #4d8b8f;
+}
+.score-area {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    background: #00000066;
+    border-radius: 40px;
+    padding: 8px;
+    color: #ffecb3;
+}
+.restart-info {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 0.8rem;
+    color: #c0cfd6;
+}
+button:disabled {
+    opacity: 0.7;
+    cursor: default;
+}
+
+/* Diseño responsive para móviles */
+@media (max-width: 550px) {
+    .game-container {
+        padding: 16px;
+    }
+    .question-text {
+        font-size: 1.25rem;
+    }
+    .config-group {
+        min-width: 100%;
+    }
+    .music-controls {
+        top: 10px;
+        right: 10px;
+        padding: 5px 10px;
+    }
+    .music-btn {
+        padding: 5px 12px;
+        font-size: 0.8rem;
+    }
+    .button-group {
+        flex-direction: column;
+    }
+    .btn-start, .btn-home {
+        font-size: 1rem;
+        padding: 12px;
+    }
+}
+
+/* Estilos para el footer */
+footer {
+    font-size: 0.7rem;
+    text-align: center;
+    margin-top: 20px;
+    opacity: 0.7;
+    color: #b9cddb;
+}
+
+/* Animación para mensajes flotantes */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* Estilo para el mensaje de feedback temporal */
+.feedback-toast {
+    animation: fadeInUp 0.3s ease-out;
+}
+
+/* Efecto de hover para las tarjetas */
+.quiz-card:hover {
+    border-color: rgba(255,215,0,0.7);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* Estilo para los badges en modo oscuro */
+.badge:first-child {
+    background: linear-gradient(135deg, #ffb347, #ff8c1a);
+}
+
+/* Personalización del scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1e2f3a;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ffb347;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ff9500;
+}
